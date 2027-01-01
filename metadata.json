@@ -1,0 +1,6 @@
+{
+  "name": "WISAM COMPUTER ACADEMY",
+  "description": "The Complete Computer Hardware, Software & Troubleshooting Encyclopedia — bilingual Arabic & English computer engineering, motherboard diagnostics, virtual multimeter lab, and repair academy by WISAM TECH.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
