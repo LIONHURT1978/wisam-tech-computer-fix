@@ -17,6 +17,7 @@ import {
   Menu,
   X,
   Globe,
+  Info,
 } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import type { NavSection } from '../types';
@@ -42,6 +43,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'workshops', labelAr: 'الورش العملية', labelEn: 'Workshops', icon: Hammer, group: 'academy' },
   { id: 'academy', labelAr: 'المسارات والشهادات', labelEn: 'Learning Paths', icon: GraduationCap, group: 'academy' },
   { id: 'search', labelAr: 'البحث المتقدم', labelEn: 'Search', icon: Search, group: 'academy' },
+  { id: 'about', labelAr: 'عن الموقع', labelEn: 'About', icon: Info, group: 'academy' },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -211,12 +213,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <footer className="border-t border-slate-200 dark:border-slate-800 py-6 px-4 sm:px-6 lg:px-8 mt-8">
           <div className="max-w-[1320px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <div>
+            <div className="flex items-center gap-2">
               <span className="font-semibold text-slate-700 dark:text-slate-200">
                 WISAM COMPUTER ACADEMY
               </span>
-              <span className="mx-2">·</span>
-              <span>WISAM TECH</span>
+              <span>·</span>
+              <button
+                onClick={() => navigateTo('about')}
+                className="text-sky-700 dark:text-sky-400 hover:underline font-medium"
+              >
+                {lang === 'ar' ? 'عن الموقع والتواصل' : 'About & Contact'}
+              </button>
             </div>
             <p className="text-center sm:text-end">
               {lang === 'ar'
