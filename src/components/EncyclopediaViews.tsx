@@ -238,7 +238,7 @@ export function ComputerTypesView() {
       {cmsExtras.length > 0 && (
         <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            {lang === 'ar' ? 'مقالات مضافة من إدارة المحتوى' : 'Custom CMS Entries'}
+            {lang === 'ar' ? 'مقالات إضافية' : 'Additional Articles'}
           </h2>
           <div className="grid sm:grid-cols-2 gap-4">
             {cmsExtras.map((art) => (
@@ -577,7 +577,7 @@ export function HardwareEncyclopediaView() {
       {cmsExtras.length > 0 && (
         <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            {lang === 'ar' ? 'مكونات مضافة عبر CMS' : 'Custom CMS Hardware Entries'}
+            {lang === 'ar' ? 'مقالات عتاد إضافية' : 'Additional Hardware Entries'}
           </h2>
           <div className="grid sm:grid-cols-2 gap-4">
             {cmsExtras.map((art) => (

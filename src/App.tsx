@@ -18,7 +18,7 @@ import {
   WorkshopsLabView,
   LearningPathsView,
 } from './components/ManualsWorkshopsAcademyViews';
-import { SearchView, AdminCMSView } from './components/SearchAndAdminViews';
+import { SearchView } from './components/SearchView';
 
 class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -82,8 +82,6 @@ function AcademyRouter() {
       return <LearningPathsView />;
     case 'search':
       return <SearchView />;
-    case 'admin':
-      return <AdminCMSView />;
     default:
       return <OverviewPage />;
   }

@@ -1,5 +1,5 @@
 import type { ComputerTypeEntry } from '../types';
-import { VERIFIED_PHOTOS, unavailableRealPhoto } from './verifiedMedia';
+import { VERIFIED_PHOTOS } from './verifiedMedia';
 
 export const COMPUTER_TYPES: ComputerTypeEntry[] = [
   {
@@ -103,12 +103,7 @@ export const COMPUTER_TYPES: ComputerTypeEntry[] = [
       ar: 'حاسوب احترافي فائق الاستقرار مخصص للتصميم الهندسي CAD، المونتاج، المحاكاة، والذكاء الاصطناعي المحلي.',
       en: 'High-reliability engineering computer built for CAD, 3D rendering, scientific simulation, and heavy continuous compute loads.',
     },
-    photo: unavailableRealPhoto(
-      'لم تتوفر صورة فوتوغرافية حقيقية موثقة ومخصصة لمحطة عمل Dell Precision أو HP Z داخل المصدر الحالي دون الخلط مع خوادم أخرى.',
-      'No verified model-specific Dell Precision or HP Z workstation photograph was linked in this curated batch; showing authentic placeholder rather than an unrelated tower photo.',
-      'محطة عمل احترافية (Workstation) — مرجع معماري',
-      'Professional Workstation — Architectural Reference'
-    ),
+    photo: VERIFIED_PHOTOS.workstationHpZ420,
     internalStructure: [
       { ar: 'معالجات متعددة الأنوية Intel Xeon أو AMD Threadripper PRO', en: 'Multi-core Intel Xeon or AMD Threadripper PRO processors' },
       { ar: 'ذاكرة تصحيح أخطاء ECC RDIMM لمنع فساد البيانات أثناء الحسابات الطويلة', en: 'ECC Registered DIMM memory preventing silent bit-flip corruption' },
@@ -232,12 +227,7 @@ export const COMPUTER_TYPES: ComputerTypeEntry[] = [
       ar: 'حاسوب يدمج كافة المكونات الداخلية خلف شاشة العرض مباشرة لتوفير مساحة المكتب وتقليل الكابلات.',
       en: 'Space-saving computer integrating motherboard, CPU, storage, and speakers directly behind the flat-panel display.',
     },
-    photo: unavailableRealPhoto(
-      'لم تتوفر صورة فوتوغرافية حقيقية مفحوصة ومفتوحة لجهاز All-in-One محدد الموديل في هذه المجموعة.',
-      'No verified model-specific open-chassis All-in-One photograph is bundled here; keeping an honest reference card instead of an unrelated desktop image.',
-      'حاسوب الكل في واحد (All-in-One PC)',
-      'All-in-One Integrated PC'
-    ),
+    photo: VERIFIED_PHOTOS.allInOneImac,
     internalStructure: [
       { ar: 'لوحة أم مصغّرة تشبه لوحات الحواسيب المحمولة', en: 'Compact laptop-derived mainboard mounted behind the LCD frame' },
       { ar: 'شاشة عرض كبيرة متصلة عبر LVDS/eDP ووحدة تغذية خلفية', en: 'Large panel driven via eDP/LVDS and LED backlight driver board' },
@@ -272,12 +262,7 @@ export const COMPUTER_TYPES: ComputerTypeEntry[] = [
       ar: 'وحدة حاسوبية صغيرة الحجم (بحجم راحة اليد) مناسبة للمكاتب والشاشات الرقمية والخوادم المنزلية.',
       en: 'Palm-sized ultra-compact desktop system designed for light office work, digital signage, and low-wattage home labs.',
     },
-    photo: unavailableRealPhoto(
-      'لم تتوفر صورة فوتوغرافية حقيقية موثقة لجهاز Mini PC محدد (مثل Intel NUC أو Lenovo Tiny) في هذه الحزمة.',
-      'No verified model-specific Mini PC teardown photo (e.g., Intel NUC / Lenovo Tiny) is linked here.',
-      'حاسوب مصغّر (Mini PC / USFF)',
-      'Mini PC / Ultra Small Form Factor'
-    ),
+    photo: VERIFIED_PHOTOS.miniPcIntelNuc,
     internalStructure: [
       { ar: 'لوحة أم مصغرة بمعالج محمول منخفض الاستهلاك (10–35W)', en: 'Ultra-compact board housing low-TDP mobile CPU (10–35W)' },
       { ar: 'منفذ أو منفذان M.2 NVMe مع شقوق SO-DIMM', en: 'One or two M.2 NVMe slots paired with SO-DIMM memory sockets' },
@@ -311,12 +296,7 @@ export const COMPUTER_TYPES: ComputerTypeEntry[] = [
       ar: 'أجهزة لمسية رقيقة تجمع بين وظائف الحاسوب اللوحي واللابتوب القابل للفصل أو الطي.',
       en: 'Touch-first thin devices combining slate tablet mobility with detachable or 360-degree convertible keyboards.',
     },
-    photo: unavailableRealPhoto(
-      'تختلف الهياكل الداخلية جذرياً بين موديلات الأجهزة اللوحية (iPad / Surface)؛ يجب مراجعة دليل الموديل المحدد قبل أي فك.',
-      'Internal tablet assemblies vary drastically per model (Surface, iPad, Yoga); consult the exact model teardown guide before opening.',
-      'جهاز لوحي / هجين (Tablet / 2-in-1)',
-      'Tablet / Hybrid 2-in-1 Device'
-    ),
+    photo: VERIFIED_PHOTOS.tabletSurfacePro,
     internalStructure: [
       { ar: 'شاشة لمس مدمجة ومثبتة بمواد لاصقة قوية (Adhesive-bonded)', en: 'Adhesive-bonded laminated touch digitizer and LCD/OLED panel' },
       { ar: 'بطارية ليثيوم مسطحة تشغل أكثر من نصف المساحة الداخلية', en: 'Flat Li-Po battery occupying over half of internal chassis volume' },
@@ -350,12 +330,7 @@ export const COMPUTER_TYPES: ComputerTypeEntry[] = [
       ar: 'حاسوب شبكي مبسّط يعتمد على خادم مركزي لتنفيذ التطبيقات وحفظ البيانات (VDI).',
       en: 'Minimalist endpoint executing minimal local code while streaming desktop sessions from centralized VDI servers.',
     },
-    photo: unavailableRealPhoto(
-      'لم تتوفر صورة فوتوغرافية حقيقية موثقة لوحدة Thin Client معينة في هذه المجموعة.',
-      'No verified model-specific thin client hardware photograph is attached in this batch.',
-      'جهاز العميل الخفيف (Thin Client)',
-      'Enterprise Thin Client Terminal'
-    ),
+    photo: VERIFIED_PHOTOS.thinClientWyse,
     internalStructure: [
       { ar: 'تبريد سلبي بدون مراوح (Fanless Heatsink) وتخزين فلاش صغير eMMC', en: 'Fanless passive cooling chassis with small eMMC/flash boot module' },
     ],
@@ -384,12 +359,7 @@ export const COMPUTER_TYPES: ComputerTypeEntry[] = [
       ar: 'حاسوب مقوّى مصمم للعمل في المصانع، درجات الحرارة المتطرفة، الغبار، والاهتزاز المستمر.',
       en: 'Ruggedized computing platform rated for harsh factory floors, extreme temperatures, dust, and mechanical vibration.',
     },
-    photo: unavailableRealPhoto(
-      'تتطلب الحواسيب الصناعية (IP65/DIN-Rail) الرجوع لصور ومواصفات الشركة المصنعة الأصلية لكل طراز.',
-      'Industrial PC enclosures (DIN-Rail / IP65) vary heavily by certification; refer to OEM datasheets.',
-      'حاسوب صناعي (Industrial PC)',
-      'Rugged Industrial PC'
-    ),
+    photo: VERIFIED_PHOTOS.industrialToughbook,
     internalStructure: [
       { ar: 'هيكل ألمنيوم مُحكم يعمل كمشتت حراري بدون مراوح وموصلات مقاومة للاهتزاز', en: 'Sealed extruded-aluminum chassis acting as heatsink with locking industrial connectors' },
     ],
@@ -419,12 +389,7 @@ export const COMPUTER_TYPES: ComputerTypeEntry[] = [
       ar: 'وحدة تحكم وحوسبة مخصصة ومبنية داخل أجهزة أخرى كالسيارات، الأجهزة الطبية، والغسالات الحديثة.',
       en: 'Purpose-built computer system embedded inside a larger mechanical or electrical product (automotive ECUs, medical gear, appliances).',
     },
-    photo: unavailableRealPhoto(
-      'يُفضّل الرجوع لمخطط OEM الخاص بالجهاز المستضيف لأن كل نظام مدمج فريد التصميم.',
-      'Each embedded ECU/controller is unique to its host product; consult OEM schematics rather than a generic photo.',
-      'نظام حاسوب مدمج (Embedded System)',
-      'Dedicated Embedded Computer'
-    ),
+    photo: VERIFIED_PHOTOS.embeddedArduino,
     internalStructure: [
       { ar: 'متحكم دقيق MCU أو شريحة SoC مع ذاكرة Firmware مدمجة ومنافذ تحكم مباشرة', en: 'Microcontroller (MCU) or SoC with on-chip Flash firmware and GPIO/ADC peripherals' },
     ],
@@ -453,12 +418,7 @@ export const COMPUTER_TYPES: ComputerTypeEntry[] = [
       ar: 'حاسوب مؤسسي ضخم يُستخدم في البنوك وشركات الطيران لمعالجة ملايين المعاملات المتزامنة بموثوقية قصوى.',
       en: 'Massive enterprise transaction host engineered for banks, insurers, and airlines requiring extreme I/O throughput and zero downtime.',
     },
-    photo: unavailableRealPhoto(
-      'لم تتوفر صورة فوتوغرافية حقيقية موثقة ومطابقة لجهاز IBM z16 أو mainframe حديث في هذا الملف.',
-      'No verified current IBM Z mainframe hardware photograph is bundled directly in this verified media list.',
-      'حاسوب مركزي (Mainframe)',
-      'Enterprise Mainframe System'
-    ),
+    photo: VERIFIED_PHOTOS.mainframeIbmZ15,
     internalStructure: [
       { ar: 'خزائن معالجة معيارية ومصفوفات معالجات مخصصة للإدخال والإخراج I/O', en: 'Modular compute frames paired with dedicated I/O channel processors' },
     ],
@@ -487,12 +447,7 @@ export const COMPUTER_TYPES: ComputerTypeEntry[] = [
       ar: 'تجمع حاسوبي هائل يربط آلاف العقد والمعالجات للقيام بمحاكاة المناخ، الفيزياء، والأبحاث العلمية المعقدة.',
       en: 'Massively parallel cluster uniting thousands of compute nodes via ultra-low-latency interconnects for scientific simulation and AI.',
     },
-    photo: unavailableRealPhoto(
-      'لم تتوفر صورة فوتوغرافية حقيقية موثقة ومخصصة لحاسوب فائق حديث ضمن القائمة المختارة.',
-      'No verified supercomputer hall photograph was included in this curated media batch.',
-      'حاسوب فائق (Supercomputer)',
-      'High-Performance Computing Cluster'
-    ),
+    photo: VERIFIED_PHOTOS.supercomputerFrontier,
     internalStructure: [
       { ar: 'عقد حوسبة متوازية CPU/GPU مرتبطة بشبكات InfiniBand أو Slingshot', en: 'Thousands of CPU/GPU compute blades linked via InfiniBand / Slingshot fabrics' },
       { ar: 'أنظمة تبريد سائل مباشر للشرائح (Direct Liquid Cooling)', en: 'Direct-to-chip liquid cooling manifolds and heat exchangers' },

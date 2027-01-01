@@ -146,7 +146,7 @@ export const WORKSHOPS: WorkshopEntry[] = [
     level: 'intermediate',
     title: { ar: 'ورشة 2: الفك الآمن للحاسوب المحمول', en: 'Workshop 2: Safe Laptop Disassembly' },
     durationMinutes: 35,
-    photo: VERIFIED_PHOTOS.laptopMainboard,
+    photo: VERIFIED_PHOTOS.thinkpadDisassembled,
     tools: [{ ar: 'مفكات دقيقة PH0/Torx، أداة Spudger بلاستيكية، منظم براغي مغناطيسي', en: 'PH0/Torx precision drivers, plastic spudgers, magnetic screw tray' }],
     safetyPrecautions: [{ ar: 'أول إجراء بعد فتح الغطاء السفلي هو فصل كابل البطارية الداخلي قبل لمس أي قطعة أخرى!', en: 'Disconnect the internal battery plug IMMEDIATELY after opening the bottom cover.' }],
     steps: [
@@ -203,6 +203,7 @@ export const WORKSHOPS: WorkshopEntry[] = [
     level: 'beginner',
     title: { ar: 'ورشة 6: التثبيت النظيف لنظام Windows 10/11', en: 'Workshop 6: Clean Windows Installation' },
     durationMinutes: 35,
+    photo: VERIFIED_PHOTOS.usbFlashBoot,
     tools: [{ ar: 'فلاش USB ≥8GB وأداة Microsoft Media Creation Tool', en: '8GB+ USB drive & official Media Creation Tool' }],
     safetyPrecautions: [{ ar: 'افصل الأقراص الثانوية أثناء التثبيت لتفادي مسح ملفات بالخطأ.', en: 'Disconnect secondary data drives if unsure to prevent accidental formatting.' }],
     steps: [
@@ -217,6 +218,7 @@ export const WORKSHOPS: WorkshopEntry[] = [
     level: 'intermediate',
     title: { ar: 'ورشة 7: ضبط إعدادات BIOS / UEFI الاحترافية', en: 'Workshop 7: BIOS / UEFI Configuration' },
     durationMinutes: 20,
+    photo: VERIFIED_PHOTOS.biosSetupScreen,
     tools: [{ ar: 'مفتاح الدخول المخصص للشركة (Del/F2/F10)', en: 'Hardware access (Del/F2/F10)' }],
     safetyPrecautions: [{ ar: 'لا تعدل جهود المعالج اليدوية دون فهم وخبرة كاملة.', en: 'Leave manual core voltages on Auto unless specifically validated.' }],
     steps: [
@@ -244,6 +246,7 @@ export const WORKSHOPS: WorkshopEntry[] = [
     level: 'intermediate',
     title: { ar: 'ورشة 9: الفحص المتقدم للذاكرة بـ MemTest86', en: 'Workshop 9: MemTest86 Diagnostics' },
     durationMinutes: 30,
+    photo: VERIFIED_PHOTOS.memtestErrors,
     tools: [{ ar: 'فلاش USB إقلاعي MemTest86', en: 'Bootable MemTest86 USB' }],
     safetyPrecautions: [{ ar: 'انتظر انتهاء التمريرات الـ 4 دون قطع الطاقة.', en: 'Allow full passes to finish uninterrupted.' }],
     steps: [
@@ -286,6 +289,7 @@ export const WORKSHOPS: WorkshopEntry[] = [
     level: 'professional',
     title: { ar: 'ورشة 12: التشخيص بالكاميرا الحرارية لكشف الأعطال', en: 'Workshop 12: Thermal Camera Diagnostics' },
     durationMinutes: 30,
+    photo: VERIFIED_PHOTOS.thermalPcbImage,
     tools: [{ ar: 'كاميرا حرارية، مزود طاقة مختبر DC محدود التيار', en: 'Thermal camera & current-limited bench PSU' }],
     safetyPrecautions: [{ ar: 'ابدأ دائماً بجهد وتيار منخفضين عند البحث عن القِصر (مثلاً 1V / 1A كحد أقصى في خطوط المعالج).', en: 'Start voltage injection conservative and strictly ≤ target rail voltage.' }],
     steps: [
@@ -299,6 +303,7 @@ export const WORKSHOPS: WorkshopEntry[] = [
     level: 'advanced',
     title: { ar: 'ورشة 13: قراءة بطاقة التشخيص POST Card', en: 'Workshop 13: Using a POST Diagnostic Card' },
     durationMinutes: 20,
+    photo: VERIFIED_PHOTOS.postDiagnosticCard,
     tools: [{ ar: 'بطاقة تشخيص PCI/LPC/Debug POST', en: 'POST Diagnostic Card (PCIe/LPC)' }],
     safetyPrecautions: [{ ar: 'راجع جدول أكواد الشركة المصنعة لـ BIOS (AMI / Award / Insyde) لأن الكود يختلف بينها.', en: 'Match hex codes strictly to the correct UEFI vendor table (AMI/Insyde/Phoenix).' }],
     steps: [

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CameraOff, ExternalLink, Info } from 'lucide-react';
 import type { VerifiedPhoto } from '../types';
 import { useApp } from '../contexts/AppContext';
@@ -12,6 +12,10 @@ interface Props {
 export function VerifiedPhotoCard({ photo, aspect = 'fourThree', className = '' }: Props) {
   const { lang } = useApp();
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [photo.url]);
 
   const aspectClass =
     aspect === 'video' ? 'aspect-video' : aspect === 'square' ? 'aspect-square' : 'aspect-[4/3]';

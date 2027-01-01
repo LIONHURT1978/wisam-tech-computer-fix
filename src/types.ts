@@ -13,8 +13,7 @@ export type NavSection =
   | 'manuals'
   | 'workshops'
   | 'academy'
-  | 'search'
-  | 'admin';
+  | 'search';
 
 export interface BiText {
   ar: string;

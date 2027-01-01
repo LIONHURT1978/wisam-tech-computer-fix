@@ -236,11 +236,11 @@ export function WorkshopsLabView() {
 }
 
 export function LearningPathsView() {
-  const { lang, selectedItemId, user, certificates, issueCertificate } = useApp();
+  const { lang, selectedItemId, certificates, issueCertificate } = useApp();
   const [activeLevel, setActiveLevel] = useState<LearningLevel>(LEARNING_PATHS[0]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
-  const [learnerName, setLearnerName] = useState(user?.displayName || '');
+  const [learnerName, setLearnerName] = useState('');
   const [activeCert, setActiveCert] = useState<CertificateRecord | null>(null);
 
   useEffect(() => {
@@ -264,7 +264,7 @@ export function LearningPathsView() {
   const handleClaimCert = async () => {
     const cert = await issueCertificate(
       activeLevel.id,
-      learnerName.trim() || user?.displayName || 'WISAM Academy Learner',
+      learnerName.trim() || 'WISAM Academy Learner',
       scorePct
     );
     setActiveCert(cert);

@@ -1,5 +1,5 @@
 import type { HardwareEntry } from '../types';
-import { VERIFIED_PHOTOS, unavailableRealPhoto } from './verifiedMedia';
+import { VERIFIED_PHOTOS } from './verifiedMedia';
 
 export const HARDWARE_COMPONENTS: HardwareEntry[] = [
   {
@@ -492,12 +492,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'شريحة BIOS / UEFI (SPI Flash)', en: 'BIOS / UEFI SPI Flash Chip' },
     category: 'core',
     summary: { ar: 'ذاكرة فلاش غير متطايرة (غالباً 8 إلى 32 ميجابايت) تحفظ البرنامج الثابت المسؤول عن تشغيل الحاسوب.', en: '8-pin SOP/WSON SPI NOR Flash IC (commonly 8–32 MB) storing platform UEFI initialization firmware.' },
-    photo: unavailableRealPhoto(
-      'يختلف موقع وحجم شريحة SPI Flash (SOP-8 أو WSON-8) حسب كل لوحة أم؛ راجع Boardview الموديل المحدد.',
-      'Exact SPI Flash chip placement (SOP-8 vs WSON-8) varies by board revision; verify exact Boardview.',
-      'شريحة SPI Flash (BIOS/UEFI)',
-      'SPI Flash BIOS / UEFI IC'
-    ),
+    photo: VERIFIED_PHOTOS.biosWinbondChip,
     structure: { ar: 'شريحة 8 أطراف بواجهة SPI؛ أشهر الطرازات Winbond 25Q64 / 25Q128 (3.3V أو 1.8V!).', en: '8-pin IC (e.g., Winbond 25Q64/25Q128) operating on either 3.3V or 1.8V VCC—check datasheet first!' },
     parts: [
       { name: { ar: 'الطرف 1 (CS#)', en: 'Pin 1 — CS#' }, function: { ar: 'اختيار الشريحة Chip Select.', en: 'Active-low chip select.' } },
@@ -519,12 +514,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'بطاقة الشبكة (Network Card / NIC)', en: 'Network Interface Card (NIC)' },
     category: 'expansion-io',
     summary: { ar: 'وحدة تربط الحاسوب بالشبكات السلكية Ethernet عبر منفذ RJ-45.', en: 'Controller translating system bus frames into IEEE 802.3 Ethernet signals across RJ-45 twisted-pair cabling.' },
-    photo: unavailableRealPhoto(
-      'لم تتوفر صورة فوتوغرافية حقيقية موثقة ومطابقة لبطاقة PCIe NIC ضمن الملفات المعتمدة حالياً.',
-      'No verified discrete PCIe NIC photograph was attached in this curated media batch.',
-      'بطاقة الشبكة السلكية (Ethernet NIC)',
-      'Ethernet Network Interface Card'
-    ),
+    photo: VERIFIED_PHOTOS.nicIntelPcie,
     structure: { ar: 'شريحة تحكم MAC/PHY ومحول عزل مغناطيسي داخل منفذ RJ-45.', en: 'MAC/PHY controller IC paired with magnetic isolation transformers inside the RJ-45 jack.' },
     parts: [{ name: { ar: 'محول العزل (Magnetics)', en: 'Isolation Transformer' }, function: { ar: 'يحمي اللوحة الأم من التموجات الكهربائية القادمة عبر كابل الشبكة.', en: 'Galvanically isolates motherboard electronics from Ethernet cable surges.' } }],
     howItWorksElectronically: { ar: 'تحول البيانات الثنائية إلى إشارات تفاضلية متوازنة عبر أزواج الأسلاك النحاسية.', en: 'Encodes frames into differential PAM signaling over Cat5e/6/6a twisted pairs.' },
@@ -542,12 +532,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'بطاقة الصوت (Sound Card / Audio Codec)', en: 'Sound Card / Audio Codec' },
     category: 'expansion-io',
     summary: { ar: 'تحوّل البيانات الصوتية الرقمية إلى إشارات تماثلية للسماعات والعكس للميكروفون (DAC / ADC).', en: 'Performs Digital-to-Analog (DAC) playback and Analog-to-Digital (ADC) microphone capture.' },
-    photo: unavailableRealPhoto(
-      'لم تتوفر صورة فوتوغرافية حقيقية موثقة ومطابقة لبطاقة صوت منفصلة في هذا الملف.',
-      'No verified discrete sound card photo was selected in this batch.',
-      'دائرة أو بطاقة الصوت (Audio Codec)',
-      'Audio Codec / Sound Card'
-    ),
+    photo: VERIFIED_PHOTOS.soundCardBlaster,
     structure: { ar: 'شريحة Audio Codec (مثل Realtek)، مكثفات عزل صوتي، ومضخم سماعات الرأس.', en: 'Isolated audio PCB zone with DAC/ADC codec IC, audio-grade capacitors, and headphone op-amp.' },
     parts: [{ name: { ar: 'مضخم الصوت (Op-Amp)', en: 'Audio Amplifier' }, function: { ar: 'يرفع قدرة الإشارة لتشغيل السماعات.', en: 'Boosts line-level audio to drive speakers/headphones.' } }],
     howItWorksElectronically: { ar: 'تفصل اللوحة الأم مسارات الصوت كهربائياً بعازل أرضي لتقليل طنين المعالج وGPU.', en: 'Dedicated ground-plane isolation strips reduce digital switching hiss from CPU/GPU rails.' },
@@ -565,12 +550,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'وحدة Wi-Fi و Bluetooth', en: 'Wi-Fi & Bluetooth Module' },
     category: 'expansion-io',
     summary: { ar: 'بطاقة لاسلكية مدمجة غالباً بمقاس M.2 Key-E توفّر اتصال الشبكة اللاسلكية والبلوتوث.', en: 'Compact M.2 Key-E (or soldered CNVio) radio card handling IEEE 802.11 Wi-Fi and Bluetooth transceivers.' },
-    photo: unavailableRealPhoto(
-      'لم تتوفر صورة فوتوغرافية حقيقية موثقة لوحدة M.2 Wi-Fi (مثل AX200/AX210) في هذه المجموعة.',
-      'No verified M.2 Wi-Fi card photo (e.g., AX200/AX210) was included in this batch.',
-      'بطاقة الشبكة اللاسلكية M.2 Wi-Fi/BT',
-      'M.2 Wi-Fi & Bluetooth Card'
-    ),
+    photo: VERIFIED_PHOTOS.wifiMiniPcie,
     structure: { ar: 'وحدة راديو محمية بدرع معدني RF مع موصلين صغيرين للهوائيات (Main/Aux).', en: 'RF-shielded module featuring dual coaxial micro-connectors (IPEX/MHF4) for internal antennas.' },
     parts: [{ name: { ar: 'موصلات الهوائي MHF4', en: 'MHF4 Antenna Snap Connectors' }, function: { ar: 'توصل الهوائيات المدمجة حول شاشة اللابتوب.', en: 'Snap onto coax leads routed up through the display bezel.' } }],
     howItWorksElectronically: { ar: 'يُرسل مسار Wi-Fi عبر PCIe (أو CNVio) بينما يستخدم مسار Bluetooth غالباً ناقل USB داخلي على نفس البطاقة.', en: 'Wi-Fi rides PCIe/CNVio lanes while Bluetooth shares an internal USB 2.0 line on the exact same M.2 slot.' },
@@ -588,12 +568,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'محرك الأقراص الضوئية (Optical Drive)', en: 'Optical Drive (CD/DVD/BD)' },
     category: 'storage',
     summary: { ar: 'قارئ وكاتب ليزري للأقراص المدمجة CD وDVD وBlu-ray؛ أصبح أقل شيوعاً في الأجهزة الحديثة.', en: 'Legacy laser-based reader/writer for CD, DVD, and Blu-ray media.' },
-    photo: unavailableRealPhoto(
-      'تم تخطي الصورة غير الموثقة؛ ركزنا على الوسائط الحديثة الموثقة فوتوغرافياً.',
-      'No verified optical drive photo bundled; consult OEM service manual for legacy bay latches.',
-      'محرك الأقراص الضوئية (DVD/Blu-ray)',
-      'Optical Disc Drive'
-    ),
+    photo: VERIFIED_PHOTOS.opticalDriveSata,
     structure: { ar: 'رأس ليزر وعدسة بصرية على سكة انزلاق وموتور دوران ودرج تحميل.', en: 'Laser pickup diode assembly, lens carriage, spindle motor, and eject mechanism.' },
     parts: [{ name: { ar: 'العدسة البصرية', en: 'Optical Pickup Lens' }, function: { ar: 'تركز شعاع الليزر على سطح القرص.', en: 'Focuses coherent laser beam onto reflective disc pits.' } }],
     howItWorksElectronically: { ar: 'يقيس انعكاس الضوء العائد من تجاويف القرص (Pits & Lands) ويحولها إلى بيانات ثنائية.', en: 'Detects laser reflectivity transitions across microscopic pits and lands.' },
@@ -611,12 +586,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'متحكمات ومنافذ USB', en: 'USB Controllers & Ports' },
     category: 'expansion-io',
     summary: { ar: 'إدارة نقل البيانات والتغذية الكهربائية 5V للأجهزة الطرفية ووحدات التخزين الخارجية.', en: 'Hosts serial peripheral data communication and protected 5V power delivery (or USB-C PD) to external devices.' },
-    photo: unavailableRealPhoto(
-      'يعتمد شكل وموقع متحكم USB الداخلي (xHCI / Type-C PD Controller) على موديل اللوحة الأم.',
-      'Physical USB controller IC placement varies completely per motherboard revision.',
-      'متحكم منافذ USB / Type-C',
-      'USB xHCI / Type-C PD Controller'
-    ),
+    photo: VERIFIED_PHOTOS.usbPcieController,
     structure: { ar: 'منفذ ميكانيكي، دوائر حماية ESD ضد الشحنات الساكنة، ومفتاح طاقة Polyfuse/Load Switch.', en: 'Receptacle housing, TVS ESD clamping diodes, polyfuse/load-switch IC, and controller logic.' },
     parts: [{ name: { ar: 'حماية ESD', en: 'TVS ESD Array' }, function: { ar: 'تحمي الشريحة الرئيسية من شحنات الكهرباء الساكنة من اليد.', en: 'Clamps static discharge spikes entering external USB pins.' } }],
     howItWorksElectronically: { ar: 'تغذي المنافذ القياسية بجهد 5V DC عبر مفتاح حماية يفصل التيار عند حدوث قِصر خارجي.', en: 'Distributes 5V DC VBUS protected by current-limiting power switches that latch off on short.' },
@@ -634,12 +604,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'شاشة العرض (Display Screen / LCD-OLED)', en: 'Display Screen (LCD / OLED)' },
     category: 'laptop',
     summary: { ar: 'تُظهر واجهة النظام الرسومية عبر مصفوفة بكسلات تُضاء خلفياً (LCD) أو ذاتياً (OLED).', en: 'Visual output assembly driving pixel matrices via LED backlighting (LCD) or self-emissive organic diodes (OLED).' },
-    photo: unavailableRealPhoto(
-      'تتطلب لوحات شاشات اللابتوب مطابقة رقم الطراز الدقيق (Part Number) على ظهر اللوحة وموصل 30/40 سن.',
-      'Laptop panels require exact rear part-number matching (30-pin vs 40-pin eDP); never match solely by inch size.',
-      'شاشة حاسوب محمول (eDP LCD / OLED)',
-      'Laptop eDP LCD / OLED Panel'
-    ),
+    photo: VERIFIED_PHOTOS.lcdStructure,
     structure: { ar: 'لوحة الزجاج ومصفوفة الكريستال السائل، لوحة التوقيت T-CON، ودائرة الإضاءة الخلفية.', en: 'Thin glass TFT matrix, timing controller (T-CON) strip, backlight diffuser sheets, and LED driver.' },
     parts: [{ name: { ar: 'موصل eDP', en: 'eDP Connector' }, function: { ar: 'ينقل الصورة و3.3V منطقي وجهد الإضاءة (19V/B+ في أغلب اللابتوبات).', en: 'Carries digital lanes, 3.3V panel logic, and backlight power rail (model-specific).' } }],
     howItWorksElectronically: { ar: 'تقوم اللوحة الأم بتزويد إشارة البيانات وجهد البكسل وإشارة تفعيل الإضاءة Backlight Enable.', en: 'Motherboard supplies 3.3V logic, differential eDP video, backlight rail, and PWM brightness signal.' },
@@ -661,12 +626,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'لوحة المفاتيح ولوحة اللمس', en: 'Keyboard & Touchpad' },
     category: 'laptop',
     summary: { ar: 'وحدات الإدخال الأساسية المبنية على مصفوفة مسح كهربائي (Key Matrix) ولوحة سعوية (Capacitive).', en: 'Primary HID input devices using scanned row/column matrices and capacitive multi-touch sensor arrays.' },
-    photo: unavailableRealPhoto(
-      'يختلف موصل الكابل الشريطي (FPC) وطريقة التثبيت حسب طراز كل جهاز محمول.',
-      'Keyboard/touchpad ribbon layouts and rivet mounts differ entirely across OEM laptop models.',
-      'لوحة المفاتيح ولوحة اللمس',
-      'Keyboard Matrix & Capacitive Touchpad'
-    ),
+    photo: VERIFIED_PHOTOS.keyboardTouchpad,
     structure: { ar: 'طبقات غشائية موصلة مع كابل شريطي FPC رقيق يدخل في قفل ZIF على اللوحة الأم.', en: 'Membrane contact layers ending in a delicate flat flexible ribbon seated in a ZIF latch.' },
     parts: [{ name: { ar: 'قفل ZIF', en: 'ZIF Ribbon Latch' }, function: { ar: 'يضغط بلطف على شريط FPC دون الحاجة للحام.', en: 'Locks flat ribbon conductors cleanly against motherboard pins.' } }],
     howItWorksElectronically: { ar: 'يمسح المتحكم المدمج EC صفوف وأعمدة المصفوفة آلاف المرات بالثانية لتحديد المفتاح المضغوط.', en: 'EC microcontroller continuously scans row/column intersections; touchpad communicates via I2C/SMBus or PS/2.' },
@@ -684,12 +644,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'بطارية الحاسوب المحمول (Laptop Battery)', en: 'Laptop Battery Pack' },
     category: 'laptop',
     summary: { ar: 'حزمة خلايا ليثيوم قابلة للشحن مزودة بلوحة إدارة ذكية BMS تتواصل مع اللوحة الأم.', en: 'Rechargeable Li-Ion / Li-Po multi-cell pack managed by an intelligent Battery Management System (BMS).' },
-    photo: unavailableRealPhoto(
-      'تُختار بطارية اللابتوب وفق رقم الموديل والجهد والكود المطبوع على البطارية الأصلية حصراً.',
-      'Always match replacement laptop battery by exact OEM part code, voltage, and connector pinout.',
-      'حزمة بطارية Li-Ion / Li-Po للابتوب',
-      'Laptop Li-Ion / Li-Po Battery Pack'
-    ),
+    photo: VERIFIED_PHOTOS.laptopBatteryPack,
     structure: { ar: 'خلايا موصلة على التوالي والتوازي (3S/4S) + لوحة BMS تحتوي شريحة قياس وقاطع حماية.', en: 'Series/parallel cells (typically 3S/4S) governed by a BMS PCB reporting voltage, temperature, and cycle count.' },
     parts: [{ name: { ar: 'خطوط SMBus (SDA/SCL)', en: 'SMBus Data Lines' }, function: { ar: 'تخبر اللوحة الأم بنسبة الشحن ودرجة الحرارة والحالة الصحية.', en: 'Reports SoC %, cell voltages, temperature, and charge current limits.' } }],
     howItWorksElectronically: { ar: 'تنظم دائرة الشحن على اللوحة الأم مرحلة التيار الثابت ثم الجهد الثابت (CC/CV) بالتنسيق مع BMS.', en: 'Charger IC negotiates CC/CV charging phases over SMBus with the battery pack BMS.' },
@@ -711,12 +666,7 @@ export const HARDWARE_COMPONENTS: HardwareEntry[] = [
     name: { ar: 'منفذ الشحن (DC Jack / USB-C PD)', en: 'Laptop Charging Port (DC Jack / USB-C)' },
     category: 'laptop',
     summary: { ar: 'مدخل الطاقة الرئيسي بين الشاحن واللوحة الأم (سلكي تقليدي أو Type-C PD).', en: 'Primary power entry connector transferring DC voltage from the adapter to the laptop input protection stage.' },
-    photo: unavailableRealPhoto(
-      'يختلف نوع منفذ الشحن (كابل منفصل أم ملحوم أم USB-C) حسب كل طراز محدد.',
-      'DC jack styles (cabled harness vs soldered barrel vs USB-C PD) are strictly model-specific.',
-      'منفذ الشحن للابتوب (DC Jack / USB-C)',
-      'Laptop DC Jack / USB-C Port'
-    ),
+    photo: VERIFIED_PHOTOS.usbCPort,
     structure: { ar: 'موصل ميكانيكي يضم خطوط الموجب والسالب وإشارة التعرف على الشاحن (ID Pin / CC Pins).', en: 'Power receptacle with high-current V+/GND contacts plus smart adapter ID or USB-C CC negotiation pins.' },
     parts: [{ name: { ar: 'طرف ID / CC', en: 'Adapter ID / CC Pin' }, function: { ar: 'يعرّف اللابتوب بقدرة الشاحن الأصلية (خاصة Dell/HP).', en: 'Identifies adapter wattage (e.g., Dell 1-Wire / HP Smart Pin / USB-C CC).' } }],
     howItWorksElectronically: { ar: 'تنتقل الطاقة إلى ترانزستورات الحماية الأولى؛ في USB-C PD يتفاوض متحكم PD على الجهد المطلوب قبل رفع الجهد من 5V إلى 20V.', en: 'USB-C starts at 5V until PD controller negotiates 15V/20V over CC lines before enabling charging rails.' },
